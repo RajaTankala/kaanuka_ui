@@ -1,0 +1,115 @@
+@if (event(); as evt) {
+  <section class="page-banner">
+    <div class="container">
+      <a routerLink="/events" class="back-link">← Back to All Done Events</a>
+      <div class="detail-badges">
+        <span class="badge-tag">{{ evt.category }}</span>
+        <span class="badge-tag">{{ evt.celebrationSpan }}</span>
+      </div>
+      <h1 class="page-banner__title">{{ evt.title }}</h1>
+      <p class="page-banner__desc">{{ evt.summary }}</p>
+
+      <div class="facts-strip">
+        <div class="fact-box">
+          <small>Venue</small>
+          <strong>{{ evt.venue }}, {{ evt.city }}</strong>
+        </div>
+        <div class="fact-box">
+          <small>Event Date</small>
+          <strong>{{ evt.dateLabel }}</strong>
+        </div>
+        <div class="fact-box">
+          <small>Guest Count</small>
+          <strong>{{ evt.guestCount }} Guests</strong>
+        </div>
+        <div class="fact-box">
+          <small>Decor Theme</small>
+          <strong>{{ evt.decorTheme }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div class="detail-main">
+        <div class="hero-photo-frame">
+          <img [src]="evt.coverImage" [alt]="evt.title" />
+        </div>
+
+        <div class="detail-block">
+          <span class="eyebrow">What Kaanuka Executed</span>
+          <h2>Detailed Scope & Production Breakdown</h2>
+          <div class="breakdown-grid">
+            @for (part of evt.executionBreakdown; track part.area) {
+              <div class="card breakdown-card">
+                <h3>{{ part.area }}</h3>
+                <p>{{ part.details }}</p>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="detail-block">
+          <span class="eyebrow">Stored Event Photos</span>
+          <h2>Photographs From This Marriage Celebration</h2>
+          <div class="event-photos-grid">
+            @for (photo of evt.gallery; track photo.id; let idx = $index) {
+              <button type="button" class="event-photo-btn" (click)="lightboxIndex.set(idx)">
+                <img [src]="photo.src" [alt]="photo.title" />
+                <span>
+                  <strong>{{ photo.title }}</strong>
+                  <small>{{ photo.description }}</small>
+                </span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="card sidebar-box">
+          <h3>Services Delivered</h3>
+          <ul class="services-checklist">
+            @for (srv of evt.servicesDelivered; track srv) {
+              <li>{{ srv }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="card sidebar-box sidebar-box--quote">
+          <span class="eyebrow">Family Feedback</span>
+          <blockquote>“{{ evt.clientQuote }}”</blockquote>
+          <p class="quote-author">— {{ evt.clientAuthor }}</p>
+        </div>
+
+        <div class="card sidebar-box sidebar-box--cta">
+          <h3>Want a Similar Setup?</h3>
+          <p>
+            Share your Muhurtham date and venue—our Kaanuka team can adapt this aesthetic to your
+            guest count and rituals.
+          </p>
+          <a routerLink="/contact" class="btn btn--primary">Book Consultation</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  @if (lightboxIndex() !== null) {
+    <app-photo-lightbox
+      [photos]="evt.gallery"
+      [currentIndex]="lightboxIndex()!"
+      (closed)="lightboxIndex.set(null)"
+      (indexChanged)="lightboxIndex.set($event)"
+    />
+  }
+} @else {
+  <section class="section">
+    <div class="container card not-found">
+      <h1>Event Not Found</h1>
+      <p>This marriage event record could not be found.</p>
+      <a routerLink="/events" class="btn btn--primary">Browse All Done Events</a>
+    </div>
+  </section>
+}
+

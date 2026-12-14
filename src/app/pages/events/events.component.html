@@ -1,0 +1,112 @@
+<section class="page-banner">
+  <div class="container banner-flex">
+    <div>
+      <span class="eyebrow">Already Done Events</span>
+      <h1 class="page-banner__title">Our Completed Marriage & Wedding Portfolio</h1>
+      <p class="page-banner__desc">
+        Explore real marriage events orchestrated by Kaanuka—including venues, guest counts, floral
+        & stage themes, stored photographs, and full execution breakdowns.
+      </p>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="showAddModal.set(true)">
+      + Store New Completed Event
+    </button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <div class="pill-list" role="tablist" aria-label="Filter events by ceremony">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="filter-pill"
+            [class.is-active]="selectedCategory() === cat"
+            (click)="selectedCategory.set(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+
+      <input
+        type="search"
+        class="search-input"
+        placeholder="Search couple, city, venue, or theme..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="searchQuery.set($event)"
+      />
+    </div>
+
+    @if (filteredEvents().length === 0) {
+      <div class="card empty-state">
+        <h3>No matching events found</h3>
+        <p>Try clearing your search or selecting "All" ceremonies.</p>
+        <button
+          type="button"
+          class="btn btn--outline btn--sm"
+          (click)="selectedCategory.set('All'); searchQuery.set('')"
+        >
+          Reset Filters
+        </button>
+      </div>
+    } @else {
+      <div class="events-grid">
+        @for (evt of filteredEvents(); track evt.id) {
+          <article class="card event-card">
+            <a [routerLink]="['/events', evt.slug]" class="event-card__media">
+              <img [src]="evt.coverImage" [alt]="evt.title" loading="lazy" />
+              <span class="event-badge">{{ evt.category }}</span>
+              @if (evt.isCustom) {
+                <span class="custom-pill">Added By You</span>
+              }
+            </a>
+
+            <div class="event-card__content">
+              <div class="event-meta">
+                <span>{{ evt.dateLabel }}</span>
+                <span>•</span>
+                <span>{{ evt.city }}</span>
+                <span>•</span>
+                <span>{{ evt.guestCount }} Guests</span>
+              </div>
+              <h2>
+                <a [routerLink]="['/events', evt.slug]">{{ evt.title }}</a>
+              </h2>
+              <p class="venue-line">{{ evt.venue }} · {{ evt.celebrationSpan }}</p>
+              <p class="theme-line"><strong>Theme:</strong> {{ evt.decorTheme }}</p>
+              <p class="summary-line">{{ evt.summary }}</p>
+
+              <div class="services-tags">
+                @for (item of evt.servicesDelivered; track item) {
+                  <span>{{ item }}</span>
+                }
+              </div>
+
+              <div class="event-card__actions">
+                <a [routerLink]="['/events', evt.slug]" class="btn btn--primary btn--sm">
+                  View Every Detail & Photos
+                </a>
+                @if (evt.isCustom) {
+                  <button
+                    type="button"
+                    class="btn btn--outline btn--sm"
+                    (click)="removeCustom(evt.id, $event)"
+                  >
+                    Remove
+                  </button>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+@if (showAddModal()) {
+  <app-add-event-modal (closed)="showAddModal.set(false)" />
+}
+

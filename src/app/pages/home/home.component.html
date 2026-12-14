@@ -1,0 +1,276 @@
+<section class="hero">
+  <img
+    src="images/mandap-hero.jpg"
+    alt="Kaanuka custom carved teakwood and jasmine wedding mandapam at twilight"
+    class="hero__bg"
+  />
+  <div class="hero__scrim"></div>
+
+  <div class="container hero__content">
+    <span class="hero__badge">Kaanuka • Marriage & Wedding Events</span>
+    <h1 class="hero__title">Sacred Marriages, Crafted Like a Timeless Gift.</h1>
+    <p class="hero__lead">
+      From custom 3D mandapam architecture and sunlit Haldi courtyards to banana-leaf feasts,
+      Sangeet stage production, and complete guest hospitality—Kaanuka orchestrates every detail of
+      your marriage celebration.
+    </p>
+
+    <div class="hero__actions">
+      <a routerLink="/events" class="btn btn--gold">Explore Done Events & Photos</a>
+      <a routerLink="/contact" class="btn btn--outline-light">Contact & Book Your Date</a>
+    </div>
+
+    <div class="hero__stats">
+      @for (stat of portfolio.stats; track stat.label) {
+        <div class="hero-stat">
+          <strong>{{ stat.value }}</strong>
+          <span>{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what-we-do">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <span class="eyebrow">What We Do</span>
+        <h2 class="section-title">Every Detail We Handle For Your Marriage Event</h2>
+        <p class="section-subtitle">
+          Every ritual, stage, floral installation, meal service, and guest transfer is planned and
+          executed by dedicated Kaanuka specialists.
+        </p>
+      </div>
+      <a routerLink="/services" class="btn btn--outline">View Full Service Checklist</a>
+    </div>
+
+    <div class="services-grid">
+      @for (service of portfolio.services; track service.id) {
+        <article class="card service-card">
+          <div class="service-card__media">
+            <img [src]="service.imageUrl" [alt]="service.title" loading="lazy" />
+            <span class="service-card__metric">{{ service.highlightMetric }}</span>
+          </div>
+          <div class="service-card__body">
+            <span class="badge-tag">{{ service.category }}</span>
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+            <ul class="check-list">
+              @for (item of service.whatWeDo; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="done-events">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <span class="eyebrow">Already Done Events</span>
+        <h2 class="section-title">Signature Marriages Orchestrated by Kaanuka</h2>
+        <p class="section-subtitle">
+          Browse our stored portfolio of completed weddings, themes, guest capacities, and exact
+          services delivered on site.
+        </p>
+      </div>
+      <div class="header-cta-group">
+        <button type="button" class="btn btn--outline" (click)="showAddEventModal.set(true)">
+          + Store Done Event
+        </button>
+        <a routerLink="/events" class="btn btn--primary">All Done Events</a>
+      </div>
+    </div>
+
+    <div class="events-grid">
+      @for (evt of featuredEvents(); track evt.id) {
+        <article class="card event-card">
+          <a [routerLink]="['/events', evt.slug]" class="event-card__cover">
+            <img [src]="evt.coverImage" [alt]="evt.title" loading="lazy" />
+            <span class="event-card__tag">{{ evt.category }}</span>
+          </a>
+          <div class="event-card__body">
+            <div class="event-card__meta">
+              <span>{{ evt.dateLabel }}</span>
+              <span>•</span>
+              <span>{{ evt.city }}</span>
+              <span>•</span>
+              <span>{{ evt.guestCount }} Guests</span>
+            </div>
+            <h3>
+              <a [routerLink]="['/events', evt.slug]">{{ evt.title }}</a>
+            </h3>
+            <p class="event-card__venue">{{ evt.venue }}</p>
+            <p class="event-card__summary">{{ evt.summary }}</p>
+
+            <div class="event-card__services">
+              @for (srv of evt.servicesDelivered.slice(0, 3); track srv) {
+                <span>{{ srv }}</span>
+              }
+            </div>
+
+            <div class="event-card__footer">
+              <a [routerLink]="['/events', evt.slug]" class="text-link">
+                View Full Story & Photos →
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section" id="photo-showcase">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <span class="eyebrow">Stored Event Photos</span>
+        <h2 class="section-title">Moments & Setups Captured Across Our Weddings</h2>
+        <p class="section-subtitle">
+          Click any stored event photograph to inspect full setup notes, venue location, and
+          ceremony details.
+        </p>
+      </div>
+      <a routerLink="/gallery" class="btn btn--outline">Open Complete Gallery</a>
+    </div>
+
+    <div class="photo-mosaic">
+      @for (photo of featuredPhotos(); track photo.id; let idx = $index) {
+        <button
+          type="button"
+          class="photo-tile"
+          [class.photo-tile--wide]="idx === 0 || idx === 3"
+          (click)="onPhotoClicked(photo)"
+        >
+          <img [src]="photo.src" [alt]="photo.title" loading="lazy" />
+          <span class="photo-tile__overlay">
+            <small>{{ photo.ceremony }}</small>
+            <strong>{{ photo.title }}</strong>
+            <span>{{ photo.venue }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-header section-header--center">
+      <span class="eyebrow">Packages & Execution</span>
+      <h2 class="section-title">How Kaanuka Plans & Delivers Your Wedding</h2>
+      <p class="section-subtitle">
+        Transparent scope from day one—whether you need single-ceremony decor or complete 3-day
+        marriage orchestration.
+      </p>
+    </div>
+
+    <div class="process-grid">
+      @for (step of portfolio.processSteps; track step.stepNumber) {
+        <div class="card process-card">
+          <div class="process-card__top">
+            <span class="process-num">{{ step.stepNumber }}</span>
+            <span class="badge-tag">{{ step.timeline }}</span>
+          </div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="packages-grid">
+      @for (pkg of portfolio.packages; track pkg.id) {
+        <article class="card package-card" [class.package-card--featured]="pkg.featured">
+          @if (pkg.featured) {
+            <span class="package-ribbon">Most Chosen</span>
+          }
+          <h3>{{ pkg.name }}</h3>
+          <p class="package-card__tagline">{{ pkg.tagline }}</p>
+          <p class="package-card__ideal"><strong>Ideal for:</strong> {{ pkg.idealFor }}</p>
+          <ul class="check-list">
+            @for (item of pkg.deliverables; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <a routerLink="/contact" class="btn" [class.btn--gold]="pkg.featured" [class.btn--outline]="!pkg.featured">
+            Request Proposal
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--maroon">
+  <div class="container contact-band">
+    <div class="contact-band__copy">
+      <span class="eyebrow">Direct Contact Details</span>
+      <h2 class="section-title">Let’s Plan Your Marriage Celebration With Kaanuka</h2>
+      <p>
+        Share your Muhurtham date, expected guest count, and preferred city. Our senior wedding
+        directors will prepare a tailored concept deck and itemized scope within 24 hours.
+      </p>
+      <div class="contact-band__actions">
+        <a routerLink="/contact" class="btn btn--gold">Open Inquiry Form</a>
+        <a
+          [href]="portfolio.contact.whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline-light"
+        >
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-band__card">
+      <div>
+        <small>Call Primary Desk</small>
+        <a [href]="'tel:' + portfolio.contact.phonePrimary.replaceAll(' ', '')">
+          {{ portfolio.contact.phonePrimary }}
+        </a>
+      </div>
+      <div>
+        <small>Alternate / Hospitality Desk</small>
+        <a [href]="'tel:' + portfolio.contact.phoneSecondary.replaceAll(' ', '')">
+          {{ portfolio.contact.phoneSecondary }}
+        </a>
+      </div>
+      <div>
+        <small>Email</small>
+        <a [href]="'mailto:' + portfolio.contact.email">{{ portfolio.contact.email }}</a>
+      </div>
+      <div>
+        <small>Studio Address</small>
+        <p>
+          {{ portfolio.contact.officeTitle }} — {{ portfolio.contact.addressLine1 }},
+          {{ portfolio.contact.cityStatePin }}
+        </p>
+      </div>
+      <div>
+        <small>Consultation Hours</small>
+        <p>{{ portfolio.contact.consultationHours }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (lightboxIndex() !== null) {
+  <app-photo-lightbox
+    [photos]="featuredPhotos()"
+    [currentIndex]="lightboxIndex()!"
+    (closed)="closeLightbox()"
+    (indexChanged)="lightboxIndex.set($event)"
+  />
+}
+
+@if (showAddEventModal()) {
+  <app-add-event-modal (closed)="showAddEventModal.set(false)" />
+}
+

@@ -1,0 +1,214 @@
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow">Contact Details & Bookings</span>
+    <h1 class="page-banner__title">Connect With the Kaanuka Planning Studio</h1>
+    <p class="page-banner__desc">
+      Speak directly with our marriage event directors, visit our Jubilee Hills studio, message us
+      on WhatsApp, or submit your Muhurtham details below for a custom proposal.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div class="contact-details-col">
+      <div class="card contact-card">
+        <span class="eyebrow">Direct Contact Details</span>
+        <h2>Reach Kaanuka Anytime</h2>
+
+        @if (copiedNotice()) {
+          <div class="copy-toast" role="status">{{ copiedNotice() }}</div>
+        }
+
+        <div class="contact-items">
+          <div class="contact-row">
+            <div>
+              <small>Primary Planning Phone</small>
+              <a [href]="'tel:' + portfolio.contact.phonePrimary.replaceAll(' ', '')">
+                {{ portfolio.contact.phonePrimary }}
+              </a>
+            </div>
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              (click)="copyDetail('Primary Phone', portfolio.contact.phonePrimary)"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <small>Alternate / Hospitality Desk</small>
+              <a [href]="'tel:' + portfolio.contact.phoneSecondary.replaceAll(' ', '')">
+                {{ portfolio.contact.phoneSecondary }}
+              </a>
+            </div>
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              (click)="copyDetail('Alternate Phone', portfolio.contact.phoneSecondary)"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <small>Official Email</small>
+              <a [href]="'mailto:' + portfolio.contact.email">{{ portfolio.contact.email }}</a>
+            </div>
+            <button
+              type="button"
+              class="btn btn--outline btn--sm"
+              (click)="copyDetail('Email', portfolio.contact.email)"
+            >
+              Copy
+            </button>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <small>WhatsApp Concierge</small>
+              <span>{{ portfolio.contact.whatsappDisplay }}</span>
+            </div>
+            <a
+              [href]="portfolio.contact.whatsappHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--gold btn--sm"
+            >
+              WhatsApp Us
+            </a>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <small>Instagram Portfolio</small>
+              <span>{{ portfolio.contact.instagram }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card studio-card">
+        <h3>{{ portfolio.contact.officeTitle }}</h3>
+        <address>
+          {{ portfolio.contact.addressLine1 }}<br />
+          {{ portfolio.contact.addressLine2 }}<br />
+          {{ portfolio.contact.cityStatePin }}
+        </address>
+        <p class="hours"><strong>Consultation Hours:</strong> {{ portfolio.contact.consultationHours }}</p>
+
+        <h4>Regions We Serve</h4>
+        <div class="regions-list">
+          @for (area of portfolio.contact.serviceAreas; track area) {
+            <span>{{ area }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-col">
+      <div class="card form-card">
+        <span class="eyebrow">Request Consultation</span>
+        <h2>Share Your Marriage Event Details</h2>
+        <p class="form-intro">
+          Tell us about your upcoming ceremonies. We respond with date availability, past setup
+          references, and an initial planning estimate.
+        </p>
+
+        @if (submittedConfirmation()) {
+          <div class="success-banner" role="status">
+            <strong>Inquiry Received!</strong>
+            <p>{{ submittedConfirmation() }}</p>
+          </div>
+        }
+
+        <form class="inquiry-form" [formGroup]="inquiryForm" (ngSubmit)="submitInquiry()">
+          <div class="two-col">
+            <label class="field">
+              <span>Your Full Name *</span>
+              <input type="text" formControlName="fullName" placeholder="e.g., Srinivas & Kavitha" />
+            </label>
+
+            <label class="field">
+              <span>Phone / WhatsApp Number *</span>
+              <input type="tel" formControlName="phone" placeholder="+91 98480 XXXXX" />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label class="field">
+              <span>Email Address *</span>
+              <input type="email" formControlName="email" placeholder="family@example.com" />
+            </label>
+
+            <label class="field">
+              <span>Tentative Muhurtham / Event Date *</span>
+              <input type="date" formControlName="eventDate" />
+            </label>
+          </div>
+
+          <div class="two-col">
+            <label class="field">
+              <span>City / Preferred Venue *</span>
+              <input type="text" formControlName="cityVenue" placeholder="e.g., Hyderabad / Jubilee Hills" />
+            </label>
+
+            <label class="field">
+              <span>Estimated Guest Count *</span>
+              <select formControlName="estimatedGuests">
+                <option value="Under 150 Guests">Under 150 Guests (Intimate)</option>
+                <option value="150–300 Guests">150–300 Guests</option>
+                <option value="300–500 Guests">300–500 Guests</option>
+                <option value="500–900 Guests">500–900 Guests</option>
+                <option value="900+ Guests">900+ Guests (Grand Celebration)</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>What Services Do You Need From Kaanuka? *</span>
+            <select formControlName="eventScope">
+              @for (opt of scopeOptions; track opt) {
+                <option [value]="opt">{{ opt }}</option>
+              }
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Ceremonies, Decor Preferences & Notes *</span>
+            <textarea
+              rows="4"
+              formControlName="message"
+              placeholder="Tell us which ceremonies you are planning (Haldi, Mehendi, Sangeet, Muhurtham, Reception), preferred decor style, or hospitality needs..."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn btn--primary" [disabled]="inquiryForm.invalid">
+            Submit Event Inquiry
+          </button>
+        </form>
+      </div>
+
+      @if (portfolio.inquiries().length > 0) {
+        <div class="card saved-inquiries">
+          <h3>Recent Inquiries Submitted</h3>
+          <div class="inquiry-list">
+            @for (item of portfolio.inquiries(); track item.id) {
+              <div class="inquiry-item">
+                <div class="inquiry-item__top">
+                  <strong>{{ item.fullName }}</strong>
+                  <span>{{ item.submittedAt }}</span>
+                </div>
+                <p>{{ item.eventScope }} · {{ item.eventDate }} · {{ item.cityVenue }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+

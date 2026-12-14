@@ -1,0 +1,226 @@
+.services-detail-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.service-detail-card {
+  display: grid;
+  grid-template-columns: 0.95fr 1.35fr;
+  overflow: hidden;
+}
+
+.service-detail-card__img {
+  min-height: 280px;
+}
+
+.service-detail-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-detail-card__content {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.service-detail-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.highlight-note {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.service-detail-card h2 {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+  font-weight: 600;
+  color: var(--gold);
+  font-size: 0.92rem;
+}
+
+.service-detail-card__content p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.service-detail-card h4 {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--maroon);
+}
+
+.detail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.detail-list li {
+  padding-left: 1.15rem;
+  position: relative;
+}
+
+.detail-list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.74rem;
+}
+
+.ceremony-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.ceremony-box {
+  padding: 1.25rem;
+}
+
+.ceremony-box h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--maroon);
+}
+
+.ceremony-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.packages-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pkg-card {
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.pkg-card--featured {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #fffdf9 0%, #f8efe1 100%);
+}
+
+.pkg-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+}
+
+.pkg-tagline {
+  margin: 0;
+  font-weight: 600;
+  color: var(--maroon);
+  font-size: 0.92rem;
+}
+
+.pkg-ideal {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.pkg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pkg-chips span {
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  background: var(--bg-sand);
+}
+
+.pkg-card .btn {
+  margin-top: auto;
+}
+
+.faq-wrap {
+  max-width: 860px;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  padding: 0.25rem 1.25rem;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.faq-trigger strong {
+  color: var(--maroon);
+  font-size: 1.25rem;
+}
+
+.faq-answer {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 960px) {
+  .service-detail-card,
+  .packages-row {
+    grid-template-columns: 1fr;
+  }
+
+  .ceremony-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ceremony-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

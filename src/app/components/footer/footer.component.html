@@ -1,0 +1,78 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <div class="footer__logo">
+        <span class="footer__title">Kaanuka</span>
+        <span class="footer__sub">Marriage Events • Est. {{ contact.establishedYear }}</span>
+      </div>
+      <p>
+        We design, style, and execute sacred Indian marriages—from custom mandapam architecture and
+        sunlit Haldi courtyards to banana-leaf feasts and full guest hospitality.
+      </p>
+      <div class="footer__badges">
+        <span>Hyderabad</span>
+        <span>Vijayawada</span>
+        <span>Visakhapatnam</span>
+        <span>Bengaluru</span>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h3>Explore Kaanuka</h3>
+      <ul>
+        <li><a routerLink="/">Home Overview</a></li>
+        <li><a routerLink="/services">What We Do (Services)</a></li>
+        <li><a routerLink="/events">Already Done Events</a></li>
+        <li><a routerLink="/gallery">Event Photo Gallery</a></li>
+        <li><a routerLink="/contact">Book & Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3>Contact Details</h3>
+      <ul class="footer__contact-list">
+        <li>
+          <strong>Primary Phone:</strong>
+          <a [href]="'tel:' + contact.phonePrimary.replaceAll(' ', '')">{{ contact.phonePrimary }}</a>
+        </li>
+        <li>
+          <strong>Alternate Phone:</strong>
+          <a [href]="'tel:' + contact.phoneSecondary.replaceAll(' ', '')">{{ contact.phoneSecondary }}</a>
+        </li>
+        <li>
+          <strong>WhatsApp Desk:</strong>
+          <a [href]="contact.whatsappHref" target="_blank" rel="noopener noreferrer">
+            {{ contact.whatsappDisplay }}
+          </a>
+        </li>
+        <li>
+          <strong>Email:</strong>
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </li>
+        <li>
+          <strong>Instagram:</strong>
+          <span>{{ contact.instagram }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h3>Studio Address</h3>
+      <address class="footer__address">
+        <strong>{{ contact.officeTitle }}</strong><br />
+        {{ contact.addressLine1 }}<br />
+        {{ contact.addressLine2 }}<br />
+        {{ contact.cityStatePin }}
+      </address>
+      <p class="footer__hours">{{ contact.consultationHours }}</p>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© {{ currentYear }} Kaanuka Marriage & Wedding Events. All rights reserved.</span>
+      <span>Crafted with tradition, clarity & warmth.</span>
+    </div>
+  </div>
+</footer>
+

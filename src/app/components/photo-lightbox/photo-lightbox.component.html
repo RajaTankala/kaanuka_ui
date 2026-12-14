@@ -1,0 +1,53 @@
+@if (currentPhoto; as photo) {
+  <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="photo.title" (click)="close()">
+    <div class="lightbox__panel" (click)="$event.stopPropagation()">
+      <button type="button" class="lightbox__close" aria-label="Close photo preview" (click)="close()">
+        ×
+      </button>
+
+      <div class="lightbox__media">
+        <img [src]="photo.src" [alt]="photo.title" />
+
+        @if (photos().length > 1) {
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--prev"
+            aria-label="Previous photo"
+            (click)="prev()"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            class="lightbox__nav lightbox__nav--next"
+            aria-label="Next photo"
+            (click)="next()"
+          >
+            ›
+          </button>
+        }
+      </div>
+
+      <div class="lightbox__info">
+        <div class="lightbox__meta">
+          <span class="badge-tag">{{ photo.ceremony }}</span>
+          <span class="lightbox__counter">{{ currentIndex() + 1 }} / {{ photos().length }}</span>
+        </div>
+        <h3>{{ photo.title }}</h3>
+        <p class="lightbox__venue">{{ photo.venue }}</p>
+        <p class="lightbox__desc">{{ photo.description }}</p>
+
+        @if (photo.eventSlug) {
+          <a
+            [routerLink]="['/events', photo.eventSlug]"
+            class="btn btn--primary btn--sm"
+            (click)="close()"
+          >
+            View Full Event Details
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+}
+

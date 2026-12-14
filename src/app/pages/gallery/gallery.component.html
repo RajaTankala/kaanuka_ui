@@ -1,0 +1,72 @@
+<section class="page-banner">
+  <div class="container gallery-banner-row">
+    <div>
+      <span class="eyebrow">Stored Event Photography</span>
+      <h1 class="page-banner__title">Kaanuka Marriage Event Photo Gallery</h1>
+      <p class="page-banner__desc">
+        Every photograph stored from our completed mandapams, Haldi courtyards, Sangeet nights,
+        receptions, and traditional feasts. Click any image for full-screen preview and details.
+      </p>
+    </div>
+    <button type="button" class="btn btn--primary" (click)="showAddModal.set(true)">
+      + Upload & Store Event Photo
+    </button>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gallery-controls">
+      <div class="pill-list" role="tablist" aria-label="Filter photos by ceremony">
+        @for (cat of categories; track cat) {
+          <button
+            type="button"
+            class="filter-pill"
+            [class.is-active]="selectedCategory() === cat"
+            (click)="selectedCategory.set(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+      <span class="photo-count">{{ filteredPhotos().length }} Stored Photos</span>
+    </div>
+
+    @if (filteredPhotos().length === 0) {
+      <div class="card empty-gallery">
+        <h3>No photos in this ceremony filter yet</h3>
+        <p>Select "All" or upload a new photo to this category.</p>
+      </div>
+    } @else {
+      <div class="gallery-grid">
+        @for (photo of filteredPhotos(); track photo.id; let idx = $index) {
+          <button type="button" class="card gallery-item" (click)="openPhoto(idx)">
+            <div class="gallery-item__img">
+              <img [src]="photo.src" [alt]="photo.title" loading="lazy" />
+              <span class="badge-tag">{{ photo.ceremony }}</span>
+            </div>
+            <div class="gallery-item__meta">
+              <h3>{{ photo.title }}</h3>
+              <p class="venue">{{ photo.venue }}</p>
+              <p class="desc">{{ photo.description }}</p>
+            </div>
+          </button>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+@if (lightboxIndex() !== null) {
+  <app-photo-lightbox
+    [photos]="filteredPhotos()"
+    [currentIndex]="lightboxIndex()!"
+    (closed)="lightboxIndex.set(null)"
+    (indexChanged)="lightboxIndex.set($event)"
+  />
+}
+
+@if (showAddModal()) {
+  <app-add-event-modal (closed)="showAddModal.set(false)" />
+}
+

@@ -1,0 +1,122 @@
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow">What We Do • Complete Scope</span>
+    <h1 class="page-banner__title">Everything Kaanuka Handles For Your Marriage Event</h1>
+    <p class="page-banner__desc">
+      Whether you want complete multi-day marriage orchestration or bespoke ceremony design, here is
+      every responsibility Kaanuka owns from the first blueprint to the final guest departure.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="services-detail-grid">
+      @for (service of portfolio.services; track service.id) {
+        <article class="card service-detail-card">
+          <div class="service-detail-card__img">
+            <img [src]="service.imageUrl" [alt]="service.title" loading="lazy" />
+          </div>
+          <div class="service-detail-card__content">
+            <div class="service-detail-card__head">
+              <span class="badge-tag">{{ service.category }}</span>
+              <span class="highlight-note">{{ service.highlightMetric }}</span>
+            </div>
+            <h2>{{ service.title }}</h2>
+            <p class="subtitle">{{ service.subtitle }}</p>
+            <p>{{ service.description }}</p>
+            <h4>Deliverables Included</h4>
+            <ul class="detail-list">
+              @for (item of service.whatWeDo; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Ceremony-By-Ceremony</span>
+      <h2 class="section-title">Every Ritual Covered Under One Roof</h2>
+      <p class="section-subtitle">
+        How Kaanuka supports each stage of your wedding celebration.
+      </p>
+    </div>
+
+    <div class="ceremony-grid">
+      @for (item of ceremonyMatrix; track item.ceremony) {
+        <div class="card ceremony-box">
+          <h3>{{ item.ceremony }}</h3>
+          <p>{{ item.focus }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Packages</span>
+      <h2 class="section-title">Choose Your Planning & Execution Tier</h2>
+    </div>
+
+    <div class="packages-row">
+      @for (pkg of portfolio.packages; track pkg.id) {
+        <article class="card pkg-card" [class.pkg-card--featured]="pkg.featured">
+          @if (pkg.featured) {
+            <span class="badge-tag">Recommended Full-Service</span>
+          }
+          <h3>{{ pkg.name }}</h3>
+          <p class="pkg-tagline">{{ pkg.tagline }}</p>
+          <p class="pkg-ideal">{{ pkg.idealFor }}</p>
+          <div class="pkg-chips">
+            @for (c of pkg.ceremoniesIncluded; track c) {
+              <span>{{ c }}</span>
+            }
+          </div>
+          <ul class="detail-list">
+            @for (d of pkg.deliverables; track d) {
+              <li>{{ d }}</li>
+            }
+          </ul>
+          <a routerLink="/contact" class="btn btn--primary">Inquire About {{ pkg.name }}</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container faq-wrap">
+    <div class="section-header">
+      <span class="eyebrow">Common Questions</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="faq-list">
+      @for (faq of portfolio.faqs; track faq.question; let idx = $index) {
+        <div class="card faq-item">
+          <button
+            type="button"
+            class="faq-trigger"
+            [attr.aria-expanded]="openFaqIndex() === idx"
+            (click)="toggleFaq(idx)"
+          >
+            <span>{{ faq.question }}</span>
+            <strong>{{ openFaqIndex() === idx ? '−' : '+' }}</strong>
+          </button>
+          @if (openFaqIndex() === idx) {
+            <p class="faq-answer">{{ faq.answer }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+

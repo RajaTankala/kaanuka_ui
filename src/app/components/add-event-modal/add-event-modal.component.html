@@ -1,0 +1,125 @@
+<div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Store completed marriage event" (click)="closed.emit()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <div class="modal-card__header">
+      <div>
+        <span class="eyebrow">Kaanuka Showcase Manager</span>
+        <h2>Store Already Done Event & Photo</h2>
+      </div>
+      <button type="button" class="modal-close" aria-label="Close modal" (click)="closed.emit()">×</button>
+    </div>
+
+    <form class="modal-form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-grid">
+        <label class="field">
+          <span>Couple / Host Names *</span>
+          <input type="text" formControlName="coupleNames" placeholder="e.g., Priya & Vikram" />
+        </label>
+
+        <label class="field">
+          <span>Event Headline *</span>
+          <input
+            type="text"
+            formControlName="title"
+            placeholder="e.g., Priya & Vikram — Lotus Mandap Wedding"
+          />
+        </label>
+
+        <label class="field">
+          <span>Ceremony Category *</span>
+          <select formControlName="category">
+            @for (cat of categories; track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Celebration Span</span>
+          <input type="text" formControlName="celebrationSpan" placeholder="e.g., 3-Day Heritage Wedding" />
+        </label>
+
+        <label class="field">
+          <span>Venue Name *</span>
+          <input type="text" formControlName="venue" placeholder="e.g., Golconda Resorts Courtyard" />
+        </label>
+
+        <label class="field">
+          <span>City *</span>
+          <input type="text" formControlName="city" placeholder="e.g., Hyderabad" />
+        </label>
+
+        <label class="field">
+          <span>Month & Year</span>
+          <input type="text" formControlName="dateLabel" placeholder="e.g., December 2026" />
+        </label>
+
+        <label class="field">
+          <span>Guest Count</span>
+          <input type="number" formControlName="guestCount" min="20" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Decor & Theme Styling *</span>
+        <input
+          type="text"
+          formControlName="decorTheme"
+          placeholder="e.g., Fresh Jasmine, Lotus Florals & Antique Brass"
+        />
+      </label>
+
+      <label class="field">
+        <span>What Kaanuka Did (comma-separated) *</span>
+        <input
+          type="text"
+          formControlName="servicesText"
+          placeholder="Mandap Decor, Guest Hospitality, Traditional Feast, Sangeet AV"
+        />
+      </label>
+
+      <label class="field">
+        <span>Event Story & Execution Summary *</span>
+        <textarea
+          rows="3"
+          formControlName="summary"
+          placeholder="Describe what Kaanuka designed, coordinated, and delivered for this marriage event..."
+        ></textarea>
+      </label>
+
+      <div class="photo-upload-box">
+        <div class="photo-upload-box__preview">
+          <img [src]="uploadedPreview()" alt="Selected event preview" />
+        </div>
+        <div class="photo-upload-box__controls">
+          <label class="field">
+            <span>Upload Event Photo (JPG/PNG under 3 MB)</span>
+            <input type="file" accept="image/*" (change)="onFileSelected($event)" />
+          </label>
+          <label class="field">
+            <span>Photo Caption</span>
+            <input type="text" formControlName="photoCaption" placeholder="e.g., Main Mandapam Setup" />
+          </label>
+          <div class="preset-row">
+            <small>Or pick a stored studio photo:</small>
+            <div class="preset-chips">
+              @for (preset of samplePresets; track preset.url) {
+                <button type="button" (click)="selectPreset(preset.url)">{{ preset.label }}</button>
+              }
+            </div>
+          </div>
+          @if (uploadError()) {
+            <p class="form-error">{{ uploadError() }}</p>
+          }
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn--outline" (click)="closed.emit()">Cancel</button>
+        <button type="submit" class="btn btn--primary" [disabled]="form.invalid">
+          Save Event to Website
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

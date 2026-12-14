@@ -1,0 +1,108 @@
+<header class="navbar-wrap">
+  <div class="top-strip">
+    <div class="container top-strip__inner">
+      <span>{{ contact.tagline }}</span>
+      <div class="top-strip__links">
+        <a [href]="'tel:' + contact.phonePrimary.replaceAll(' ', '')">
+          Call: {{ contact.phonePrimary }}
+        </a>
+        <span aria-hidden="true">•</span>
+        <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a routerLink="/" class="brand" (click)="closeMenu()">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.4" />
+            <path
+              d="M18 7C15.5 11.5 13 14.2 13 18.2C13 21 15.2 23.2 18 23.2C20.8 23.2 23 21 23 18.2C23 14.2 20.5 11.5 18 7Z"
+              stroke="currentColor"
+              stroke-width="1.4"
+            />
+            <path
+              d="M10.5 20.5C13 18.5 15.6 19.2 18 23.2C20.4 19.2 23 18.5 25.5 20.5"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+            />
+            <path d="M13.5 26.5H22.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Kaanuka</strong>
+          <small>Marriage Events</small>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+            Home
+          </a>
+        </li>
+        <li>
+          <a routerLink="/services" routerLinkActive="is-active">What We Do</a>
+        </li>
+        <li>
+          <a routerLink="/events" routerLinkActive="is-active">Done Events</a>
+        </li>
+        <li>
+          <a routerLink="/gallery" routerLinkActive="is-active">Photo Gallery</a>
+        </li>
+        <li>
+          <a routerLink="/contact" routerLinkActive="is-active">Contact</a>
+        </li>
+      </ul>
+
+      <div class="navbar__actions">
+        <a routerLink="/contact" class="btn btn--primary btn--sm">Book Consultation</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          [attr.aria-expanded]="menuOpen()"
+          aria-label="Toggle navigation menu"
+          (click)="toggleMenu()"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    @if (menuOpen()) {
+      <div class="mobile-drawer">
+        <div class="container mobile-drawer__inner">
+          <a
+            routerLink="/"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMenu()"
+          >
+            Home
+          </a>
+          <a routerLink="/services" routerLinkActive="is-active" (click)="closeMenu()">
+            What We Do
+          </a>
+          <a routerLink="/events" routerLinkActive="is-active" (click)="closeMenu()">
+            Done Events
+          </a>
+          <a routerLink="/gallery" routerLinkActive="is-active" (click)="closeMenu()">
+            Photo Gallery
+          </a>
+          <a routerLink="/contact" routerLinkActive="is-active" (click)="closeMenu()">
+            Contact Details
+          </a>
+          <a routerLink="/contact" class="btn btn--primary" (click)="closeMenu()">
+            Book Consultation
+          </a>
+        </div>
+      </div>
+    }
+  </nav>
+</header>
+
